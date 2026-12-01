@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fa">
+  <meta name="description" content="Časomíra lyžařských závodů – RaceTimeFlow.NET">
+  <title>RaceTimeFlow.NET – Časomíra lyžařských závodů</title>
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f6fa;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #737d8c;
+      --blue: #0866c6;
+      --blue-hover: #0758aa;
+      --red: #d52b45;
+      --line: #dce2e9;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(20, 38, 65, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: min(100% - 48px, 1280px);
+      margin: 0 auto;
+    }
+
+    
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background: rgba(244, 246, 250, .48);
+  border-bottom: 1px solid rgba(180, 190, 205, .18);
+  box-shadow: 0 4px 18px rgba(20, 38, 65, .025);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+
+.site-header .header-inner {
+  width: min(100% - 48px, 1280px);
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .site-header .header-inner {
+    width: min(100% - 36px, 920px);
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header .header-inner {
+    width: calc(100% - 24px);
+  }
+}
+
+    .header-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      gap: 30px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 310px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .main-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 19px;
+      border-radius: 9px;
+      color: #4b5563;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition:
+        color .18s ease,
+        background .18s ease,
+        transform .18s ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a:focus-visible {
+      color: var(--red);
+      background: #fff0f2;
+    }
+
+    
+
+    .main-nav a:last-child {
+      background: var(--blue);
+      color: white;
+      box-shadow: 0 3px 9px rgba(8, 102, 198, .18);
+    }
+
+    .main-nav a:last-child:hover,
+    .main-nav a:last-child:focus-visible {
+      background: var(--red);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 9px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--blue);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-toggle:hover {
+      background: var(--blue-hover);
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 23px;
+      height: 2px;
+      border-radius: 2px;
+      background: white;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    
+
+    .hero {
+      padding: 65px 0 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      max-width: 1000px;
+      margin: 0 auto;
+      font-size: clamp(42px, 5vw, 64px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      font-weight: 850;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 28px auto 0;
+      color: var(--muted);
+      font-size: clamp(19px, 2vw, 23px);
+      line-height: 1.6;
+    }
+
+    
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+      padding: 75px 0;
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border: 1px solid rgba(17, 24, 39, .08);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgba(20, 38, 65, .06);
+      background: #e5eaf0;
+    }
+
+    
+
+    .contact {
+      margin: 0;
+      padding: 55px 30px 60px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #edf1f7;
+      text-align: center;
+      overflow: hidden;
+      scroll-margin-top: 100px;
+    }
+
+    .contact h2 {
+      margin: 0 0 36px;
+      font-size: 36px;
+      letter-spacing: -.7px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 22px;
+      width: min(100%, 550px);
+      margin: 0 auto;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 24px;
+      text-align: left;
+    }
+
+    .contact-item p {
+      margin: 0;
+      overflow-wrap: anywhere;
+      color: #4b5563;
+      font-size: 18px;
+    }
+
+    .contact a {
+      color: var(--blue);
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .contact a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-icon-link {
+      display: inline-flex;
+      flex: 0 0 88px;
+      align-items: center;
+      justify-content: center;
+      width: 88px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      transition: transform .18s ease, filter .18s ease;
+    }
+
+    .contact-icon-link:hover {
+      transform: translateY(-3px);
+      filter: drop-shadow(0 7px 10px rgba(20, 38, 65, .16));
+      text-decoration: none;
+    }
+
+    .contact-icon-link img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .contact-icon-link:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 5px;
+    }
+
+    
+
+    .site-footer {
+      padding: 28px 0;
+      color: #8a929e;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    
+
+    @media (max-width: 900px) {
+      .page {
+        width: min(100% - 36px, 920px);
+      }
+
+      .brand-logo {
+        width: 260px;
+      }
+
+      .header-inner {
+        min-height: 68px;
+      }
+
+      .main-nav {
+        gap: 8px;
+      }
+
+      .main-nav a {
+        padding: 0 14px;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .hero h1 {
+        font-size: clamp(38px, 6vw, 52px);
+      }
+
+      .gallery {
+        gap: 18px;
+        padding: 55px 0;
+      }
+
+      .contact {
+        padding: 45px 24px 50px;
+      }
+    }
+
+   
+
+    @media (max-width: 600px) {
+      .page {
+        width: calc(100% - 24px);
+      }
+
+      .site-header {
+        padding: 0;
+      }
+
+      .header-inner {
+        min-height: 62px;
+        gap: 12px;
+      }
+
+      .brand-logo {
+        width: 220px;
+      }
+
+      .menu-toggle {
+        display: flex;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 2;
+      }
+
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 5px 0;
+        margin: 0;
+        background: var(--blue);
+        border: 0;
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 8px 18px rgba(20, 38, 65, .15);
+        overflow: hidden;
+      }
+
+      .main-nav.open {
+        display: flex;
+      }
+
+      .main-nav a {
+        display: block;
+        min-height: auto;
+        padding: 15px 20px;
+        border-radius: 0;
+        color: white;
+        background: transparent;
+        box-shadow: none;
+        font-size: 16px;
+      }
+
+      .main-nav a:last-child {
+        background: transparent;
+        color: white;
+        box-shadow: none;
+      }
+
+      .main-nav a:hover,
+      .main-nav a:focus-visible,
+      .main-nav a:active,
+      .main-nav a:last-child:hover {
+        color: var(--red);
+        background: rgba(255, 255, 255, .12);
+        transform: none;
+      }
+
+      .hero {
+        padding-top: 34px;
+      }
+
+      .hero h1 {
+        font-size: clamp(34px, 8vw, 42px);
+        letter-spacing: -1.5px;
+      }
+
+      .hero p {
+        margin-top: 22px;
+        font-size: 18px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 48px 0 55px;
+      }
+
+      .contact {
+        padding: 40px 18px 45px;
+        border-radius: 16px;
+      }
+
+      .contact h2 {
+        font-size: 30px;
+        margin-bottom: 28px;
+      }
+
+      .contact-list {
+        width: min(100%, 360px);
+        gap: 16px;
+      }
+
+      .contact-item {
+        gap: 15px;
+      }
+
+      .contact-item p {
+        font-size: 16px;
+      }
+
+      .contact-icon-link {
+        flex-basis: 68px;
+        width: 68px;
+      }
+
+      .site-footer {
+        padding: 22px 0;
+        font-size: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <header class="site-header">
+
+      <div class="header-inner">
+
+        <a class="brand"
+           href="index.html"
+           aria-label="RaceTimeFlow.NET – úvodní stránka">
+          <img class="brand-logo" src="logo.png" alt="RaceTimeFlow.NET">
+        </a>
+
+        <button class="menu-toggle"
+                type="button"
+                aria-label="Otevřít navigaci"
+                aria-expanded="false"
+                aria-controls="main-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="main-nav" id="main-nav" aria-label="Hlavní navigace">
+
+          <a href="#kontakt">Kontakt</a>
+
+          <a href="https://live.racetimeflow.net"
+             target="_blank"
+             rel="noopener noreferrer">
+            Live výsledky
+          </a>
+
+        </nav>
+
+      </div>
+
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <h1>Časomíra lyžařských závodů</h1>
+
+        <p>
+          Zajišťujeme měření časů a výsledky lyžařských závodů.
+        </p>
+      </section>
+
+      <section class="gallery" aria-label="Fotogalerie">
+        <img src="Foto1.png" alt="Fotografie 1">
+        <img src="Foto2.png" alt="Fotografie 2">
+      </section>
+
+    </main>
+
+    <section class="contact" id="kontakt">
+
+      <h2>Kontakt</h2>
+
+      <div class="contact-list">
+
+        <div class="contact-item">
+          <a class="contact-icon-link"
+             href="https://racetimeflow.net"
+             aria-label="Otevřít web RaceTimeFlow.NET">
+            <img src="icon-web.webp" alt="">
+          </a>
+
+          <p>
+            Web:
+            <a href="https://racetimeflow.net">
+              RaceTimeFlow.NET
+            </a>
+          </p>
+        </div>
+
+        <!--
+        <div class="contact-item">
+          <a class="contact-icon-link"
+             href="mailto:doplnit@email.cz"
+             aria-label="Napsat e-mail">
+            <img src="icon-email.webp" alt="">
+          </a>
+
+          <p>
+            E-mail:
+            <a href="mailto:doplnit@email.cz">
+              doplnit@email.cz
+            </a>
+          </p>
+        </div>
+        -->
+
+        <!--
+        <div class="contact-item">
+          <a class="contact-icon-link"
+             href="tel:+420XXXXXXXXX"
+             aria-label="Zavolat">
+            <img src="icon-phone.webp" alt="">
+          </a>
+
+          <p>
+            Telefon:
+            <a href="tel:+420XXXXXXXXX">
+              +420 XXX XXX XXX
+            </a>
+          </p>
+        </div>
+        -->
+
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      © RaceTimeFlow.NET
+    </footer>
+
+  </div>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector(".main-nav");
+
+    function closeMenu() {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Otevřít navigaci");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+
+      if (isOpen) {
+        closeMenu();
+      } else {
+        mainNav.classList.add("open");
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.setAttribute("aria-label", "Zavřít navigaci");
+      }
+    });
+
+    
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    
+    document.addEventListener("click", (event) => {
+      if (
+        !mainNav.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
+    });
+
+   
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 600) {
+        closeMenu();
+      }
+    });
+
+    
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+  </script>
+
+</body>
+</html>
